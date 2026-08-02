@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+  OurMoney design tokens — locked in the Design Foundations doc.
+  Two accent hues aren't decoration: accent-a / accent-b / accent-joint
+  are the recurring visual language for Partner A / Partner B / Joint,
+  used everywhere from tags to the who-owes-whom balance.
+*/
+:root {
+  --bg: #efe9e1;
+  --surface: #f6f2eb;
+  --surface-2: #e4ddd0;
+  --text: #2a2330;
+  --text-muted: #5b4f5a;
+  --border: rgba(42, 35, 48, 0.14);
+  --border-strong: rgba(42, 35, 48, 0.28);
+
+  --accent-a: #a9702f;
+  --accent-a-soft: #e4cfa9;
+  --accent-b: #2f6a63;
+  --accent-b-soft: #c9ddd8;
+  --accent-joint: #7a5473;
+  --accent-joint-soft: #e3d3e0;
+  --attention: #9c6b2e;
+  --attention-soft: #ead9bc;
+
+  --shadow: 0 1px 2px rgba(42, 35, 48, 0.06), 0 8px 24px -12px rgba(42, 35, 48, 0.2);
+
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", "URW Palladio L", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1a20;
+    --surface: #26212a;
+    --surface-2: #2e2731;
+    --text: #ede6e4;
+    --text-muted: #b7abb5;
+    --border: rgba(237, 230, 228, 0.14);
+    --border-strong: rgba(237, 230, 228, 0.26);
+
+    --accent-a: #d3a768;
+    --accent-a-soft: #4a3b22;
+    --accent-b: #6fb3a6;
+    --accent-b-soft: #234038;
+    --accent-joint: #c79bc0;
+    --accent-joint-soft: #3e2c3b;
+    --attention: #d8b072;
+    --attention-soft: #43341e;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #17141b;
+  --bg-2: #1e1a24;
+  --surface: #26212e;
+  --surface-2: #2f2939;
+  --surface-3: #3a3346;
+  --text: #f1ebef;
+  --text-muted: #b3a7bd;
+  --border: rgba(241, 235, 239, 0.09);
+  --border-strong: rgba(241, 235, 239, 0.2);
+  --accent-a: #e0b478;
+  --accent-a-soft: #4a3b22;
+  --accent-b: #78c0b2;
+  --accent-b-soft: #234038;
+  --accent-joint: #d0a6c9;
+  --accent-joint-soft: #3e2c3b;
+  --attention: #e0b878;
+  --attention-soft: #43341e;
+
+  /* Tactile depth: a soft ambient drop plus a faint plum glow so cards feel
+     like they float above the canvas rather than sit flat on it. */
+  --shadow-sm: 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+  --shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.6), 0 2px 6px -3px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 18px 48px -16px rgba(0, 0, 0, 0.7), 0 6px 16px -8px rgba(0, 0, 0, 0.55);
+  --glow-joint: 0 0 0 1px rgba(208, 166, 201, 0.14), 0 12px 40px -16px rgba(208, 166, 201, 0.35);
+}
+
+:root {
+  /* Radius scale — generous and rounded for the tactile feel. */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+
+  --bg-2: var(--surface);
+  --surface-3: var(--surface-2);
+  --shadow-sm: 0 1px 2px rgba(42, 35, 48, 0.06);
+  --shadow-lg: 0 24px 60px -20px rgba(42, 35, 48, 0.28);
+  --glow-joint: 0 0 0 1px rgba(122, 84, 115, 0.12), 0 12px 40px -16px rgba(122, 84, 115, 0.28);
+
+  /* Spring-ish easing for CSS transitions; JS springs handled by motion. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tabnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
