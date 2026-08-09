@@ -12,6 +12,10 @@ export function hasPinSet(): boolean {
   return Boolean(localStorage.getItem(STORAGE_KEY))
 }
 
+export function clearPin(): void {
+  localStorage.removeItem(STORAGE_KEY)
+}
+
 export async function setPin(pin: string): Promise<void> {
   const hash = await hashPin(pin)
   localStorage.setItem(STORAGE_KEY, hash)
