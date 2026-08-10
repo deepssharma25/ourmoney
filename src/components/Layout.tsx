@@ -13,7 +13,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-svh lg:pl-60">
       <Sidebar />
       <TopBar />
-      <main className="mx-auto w-full max-w-md sm:max-w-2xl lg:max-w-4xl px-5 sm:px-8 lg:px-12 pt-6 sm:pt-8 lg:pt-16 pb-32 lg:pb-16">
+      <main className="mx-auto w-full max-w-md sm:max-w-2xl lg:max-w-4xl px-5 sm:px-8 lg:px-12 pt-6 lg:pt-8 pb-32 lg:pb-16">
         {children}
       </main>
       <BottomNav />

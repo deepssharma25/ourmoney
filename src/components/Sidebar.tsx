@@ -2,7 +2,6 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { springBouncy } from '../lib/motion'
 import { primaryNav, secondaryNav } from '../lib/nav'
-import { openAdd } from '../lib/uiStore'
 
 // Desktop / tablet-landscape navigation. Shown at lg+; BottomNav covers smaller.
 export default function Sidebar() {
@@ -20,19 +19,7 @@ export default function Sidebar() {
 
       {primaryNav.map((item) => <SideItem key={item.to} {...item} active={location.pathname === item.to} />)}
 
-      <button onClick={openAdd} className="mt-3 mb-4">
-        <motion.span
-          whileTap={{ scale: 0.96 }}
-          whileHover={{ scale: 1.02 }}
-          transition={springBouncy}
-          className="flex items-center justify-center gap-2 px-3 py-3 rounded-2xl text-sm font-semibold"
-          style={{ background: 'var(--accent-joint)', color: 'var(--bg)', boxShadow: 'var(--glow-joint)' }}
-        >
-          <span className="text-lg leading-none">+</span> Add transaction
-        </motion.span>
-      </button>
-
-      <p className="text-[11px] uppercase tracking-wide px-3 mb-1 mt-2" style={{ color: 'var(--text-muted)' }}>More</p>
+      <p className="text-[11px] uppercase tracking-wide px-3 mb-1 mt-5" style={{ color: 'var(--text-muted)' }}>More</p>
       {secondaryNav.map((item) => <SideItem key={item.to} {...item} active={location.pathname === item.to} />)}
     </aside>
   )
