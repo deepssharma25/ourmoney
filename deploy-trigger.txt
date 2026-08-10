@@ -1,0 +1,2 @@
+Deploy trigger — forces Vercel to build main's latest commit (the full app).
+Created 2026-08-10. Safe to delete later.
