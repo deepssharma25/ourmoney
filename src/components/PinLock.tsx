@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { hasPinSet, setPin, verifyPin } from '../lib/pin'
 import { spring, springBouncy } from '../lib/motion'
@@ -64,6 +64,27 @@ export default function PinLock({ onUnlock }: { onUnlock: () => void }) {
     else setPinValue(next)
     submitIfReady(next)
   }
+
+  // Keep a ref to the latest onPad so the keydown listener never goes stale.
+  const onPadRef = useRef(onPad)
+  useEffect(() => {
+    onPadRef.current = onPad
+  })
+
+  // Let the household type the PIN on a physical keyboard, not just tap.
+  useEffect(() => {
+    function handleKey(e: KeyboardEvent) {
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault()
+        onPadRef.current(e.key)
+      } else if (e.key === 'Backspace') {
+        e.preventDefault()
+        onPadRef.current('back')
+      }
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [])
 
   const title =
     mode === 'enter'
